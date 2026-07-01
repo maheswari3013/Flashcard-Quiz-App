@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Memora - Modern Flashcard Quiz App</title>
+    <meta name="description" content="A premium, simple, and clean flashcard quiz app to study, learn, and test your knowledge. Customize cards with ease.">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- CSS Stylesheet -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-background-glow"></div>
+    
+    <div class="app-container">
+        <!-- Header -->
+        <header class="app-header">
+            <div class="logo-area">
+                <svg class="logo-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1-2.5-2.5Z"></path>
+                    <path d="M6 6h10"></path>
+                    <path d="M6 10h10"></path>
+                    <path d="M13 14h3"></path>
+                </svg>
+                <span class="logo-text">Memora</span>
+            </div>
+            
+            <!-- Navigation Tabs -->
+            <nav class="nav-tabs">
+                <button id="tab-study" class="tab-btn active" aria-selected="true" role="tab">
+                    <svg class="tab-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="m16.24 7.76-1.804 5.411a2 2 0 0 1-1.265 1.265L7.76 16.24l1.804-5.411a2 2 0 0 1 1.265-1.265Z"></path>
+                        <circle cx="12" cy="12" r="10"></circle>
+                    </svg>
+                    <span>Study Deck</span>
+                </button>
+                <button id="tab-manage" class="tab-btn" aria-selected="false" role="tab">
+                    <svg class="tab-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <rect width="18" height="18" x="3" y="3" rx="2"></rect>
+                        <path d="M7 8h10"></path>
+                        <path d="M7 12h10"></path>
+                        <path d="M7 16h10"></path>
+                    </svg>
+                    <span>Manage Cards</span>
+                </button>
+            </nav>
+
+            <!-- Theme Toggle -->
+            <button id="theme-toggle" class="theme-toggle-btn" aria-label="Toggle dark/light theme">
+                <svg class="sun-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="4"></circle>
+                    <path d="M12 2v2"></path>
+                    <path d="M12 20v2"></path>
+                    <path d="m4.93 4.93 1.41 1.41"></path>
+                    <path d="m17.66 17.66 1.41 1.41"></path>
+                    <path d="M2 12h2"></path>
+                    <path d="M22 12h2"></path>
+                    <path d="m6.34 17.66-1.41 1.41"></path>
+                    <path d="m19.07 4.93-1.41 1.41"></path>
+                </svg>
+                <svg class="moon-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
+                </svg>
+            </button>
+        </header>
+
+        <!-- Main Content -->
+        <main class="app-main">
+            <!-- Study Mode View -->
+            <section id="view-study" class="view-section active">
+                <!-- Topic Selection Dashboard (Landing Screen) -->
+                <div id="study-dashboard" class="study-dashboard">
+                    <div class="dashboard-header">
+                        <h2>Choose a Study Topic</h2>
+                        <p class="subtitle">Select a flashcard deck below to start your learning session.</p>
+                    </div>
+                    <div id="dashboard-topics-grid" class="dashboard-topics-grid">
+                        <!-- Dynamic topic cards inserted here -->
+                    </div>
+                </div>
+
+                <!-- Active Study Session Container (hidden by default) -->
+                <div id="study-session-container" class="study-session-container hidden">
+                    <div class="study-session-header">
+                        <button id="btn-back-to-topics" class="btn btn-secondary btn-back-topics" aria-label="Back to topics dashboard">
+                            <svg class="back-arrow-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="m15 18-6-6 6-6"></path>
+                            </svg>
+                            <span>Back to Topics</span>
+                        </button>
+                        
+                        <!-- Topic Filter Selector -->
+                        <div class="topic-filter-container">
+                            <span class="topic-filter-label">Topic:</span>
+                            <div id="study-topic-pills" class="topic-pills">
+                                <!-- Dynamic pills inside study session -->
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="deck-progress-container">
+                        <div class="progress-info">
+                            <span id="deck-progress-text" class="progress-text">Progress: 0 / 0 Cards</span>
+                            <span id="deck-progress-percent" class="progress-percent">0%</span>
+                        </div>
+                        <div class="progress-bar-bg">
+                            <div id="deck-progress-bar" class="progress-bar-fill" style="width: 0%;"></div>
+                        </div>
+                    </div>
+
+                    <!-- Empty State for Study Mode -->
+                    <div id="study-empty-state" class="empty-state hidden">
+                        <div class="empty-icon-wrap">
+                            <svg class="empty-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                                <rect width="18" height="18" x="3" y="3" rx="2"></rect>
+                                <path d="M9 17h6"></path>
+                                <path d="M12 9v4"></path>
+                            </svg>
+                        </div>
+                        <h3>No Flashcards Available</h3>
+                        <p>Your study deck is currently empty. Go to "Manage Cards" to add some flashcards and start learning!</p>
+                        <button id="empty-state-go-to-manage" class="btn btn-primary">
+                            <span>Go to Manage Cards</span>
+                        </button>
+                    </div>
+
+                    <!-- Active Flashcard Container -->
+                    <div id="flashcard-deck-view" class="flashcard-deck-view">
+                        <div class="flashcard-perspective">
+                            <div id="flashcard-card" class="flashcard-card" role="button" tabindex="0" aria-label="Flashcard. Click to flip.">
+                                <!-- Card Front -->
+                                <div class="flashcard-side card-front">
+                                    <div class="card-side-header">
+                                        <span class="card-tag">Question</span>
+                                        <span class="card-hint-text">Click card or button to flip</span>
+                                    </div>
+                                    <div class="card-content-wrapper">
+                                        <p id="card-question-text" class="card-text"></p>
+                                    </div>
+                                    <button id="btn-show-answer" class="btn btn-show-answer" aria-label="Show Answer">
+                                        <span>Show Answer</span>
+                                        <svg class="btn-arrow-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                                            <path d="m12 5 7 7-7 7"></path>
+                                        </svg>
+                                    </button>
+                                </div>
+                                
+                                <!-- Card Back -->
+                                <div class="flashcard-side card-back">
+                                    <div class="card-side-header">
+                                        <span class="card-tag card-tag-answer">Answer</span>
+                                        <span class="card-hint-text">Click card to flip back</span>
+                                    </div>
+                                    <div class="card-content-wrapper">
+                                        <p id="card-answer-text" class="card-text"></p>
+                                    </div>
+                                    <div class="feedback-section">
+                                        <p class="feedback-question">How well did you know this?</p>
+                                        <div class="feedback-buttons">
+                                            <button id="btn-feedback-wrong" class="btn btn-feedback-no" aria-label="Did not know answer">
+                                                <svg class="feedback-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                                    <circle cx="12" cy="12" r="10"></circle>
+                                                    <path d="m15 9-6 6"></path>
+                                                    <path d="m9 9 6 6"></path>
+                                                </svg>
+                                                <span>Wrong</span>
+                                            </button>
+                                            <button id="btn-feedback-right" class="btn btn-feedback-yes" aria-label="Knew answer">
+                                                <svg class="feedback-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                                    <circle cx="12" cy="12" r="10"></circle>
+                                                    <path d="m9 12 2 2 4-4"></path>
+                                                </svg>
+                                                <span>Correct</span>
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Study Session Score Tracker -->
+                        <div class="session-stats">
+                            <div class="stat-item">
+                                <span class="stat-label">Correct</span>
+                                <span id="stat-correct-count" class="stat-value correct">0</span>
+                            </div>
+                            <div class="stat-item">
+                                <span class="stat-label">Wrong</span>
+                                <span id="stat-wrong-count" class="stat-value wrong">0</span>
+                            </div>
+                            <button id="btn-reset-session-stats" class="btn-reset-session-stats" aria-label="Reset session stats">Reset Session Score</button>
+                        </div>
+
+                        <!-- Deck Controls -->
+                        <div class="deck-controls">
+                            <button id="btn-prev" class="btn btn-nav" aria-label="Previous card">
+                                <svg class="nav-arrow-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="m15 18-6-6 6-6"></path>
+                                </svg>
+                                <span>Previous</span>
+                            </button>
+                            <span id="card-index-indicator" class="card-indicator">Card 0 of 0</span>
+                            <button id="btn-next" class="btn btn-nav" aria-label="Next card">
+                                <span>Next</span>
+                                <svg class="nav-arrow-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="m9 18 6-6-6-6"></path>
+                                </svg>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Study Session Completion View (hidden by default) -->
+                    <div id="study-completion-view" class="completion-view hidden">
+                        <div class="completion-icon-wrap">🎉</div>
+                        <h3>Study Session Completed!</h3>
+                        <p class="completion-summary">You've finished studying <strong id="completion-topic">General Science</strong>.</p>
+                        
+                        <div class="completion-stats-grid">
+                            <div class="completion-stat-card">
+                                <span id="completion-correct" class="stat-num correct">0</span>
+                                <span class="stat-label">Correct</span>
+                            </div>
+                            <div class="completion-stat-card">
+                                <span id="completion-wrong" class="stat-num wrong">0</span>
+                                <span class="stat-label">Wrong</span>
+                            </div>
+                            <div class="completion-stat-card">
+                                <span id="completion-accuracy" class="stat-num score-pct">0%</span>
+                                <span class="stat-label">Accuracy</span>
+                            </div>
+                        </div>
+
+                        <div class="completion-actions">
+                            <button id="btn-completion-restart" class="btn btn-primary">
+                                <span>Study Again</span>
+                            </button>
+                            <button id="btn-completion-dashboard" class="btn btn-secondary">
+                                <span>Choose Another Topic</span>
+                            </button>
+                            <button id="btn-completion-manage" class="btn btn-tertiary">
+                                <span>Add More Questions</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Manage Mode View -->
+            <section id="view-manage" class="view-section">
+                <div class="manage-header">
+                    <div class="title-wrap">
+                        <h2>My Flashcards</h2>
+                        <p class="subtitle">Customize, search, edit, or clean up your study library.</p>
+                    </div>
+                    <div class="manage-header-actions">
+                        <button id="btn-reset-defaults" class="btn btn-secondary" style="margin-right: 8px;">
+                            <span>Reset Defaults</span>
+                        </button>
+                        <button id="btn-add-card-trigger" class="btn btn-primary">
+                            <svg class="btn-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M5 12h14"></path>
+                                <path d="M12 5v14"></path>
+                            </svg>
+                            <span>Add Flashcard</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Manage View Topic Pills -->
+                <div class="manage-topic-filter-container">
+                    <span class="manage-topic-filter-label">Filter by Topic:</span>
+                    <div id="manage-topic-pills" class="topic-pills">
+                        <!-- Dynamic pills inside manage view -->
+                    </div>
+                </div>
+
+                <!-- Search & Filters -->
+                <div class="search-filter-bar">
+                    <div class="search-input-wrapper">
+                        <svg class="search-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="11" cy="11" r="8"></circle>
+                            <path d="m21 21-4.3-4.3"></path>
+                        </svg>
+                        <input type="text" id="search-cards-input" placeholder="Search cards by question or answer..." aria-label="Search flashcards">
+                    </div>
+                    <div class="filter-controls">
+                        <span id="search-count-badge" class="search-badge hidden">0 found</span>
+                    </div>
+                </div>
+
+                <!-- Cards Grid / List -->
+                <div class="cards-list-wrapper">
+                    <!-- Table header for tabular feel on desktop, turns into card layouts on mobile -->
+                    <div class="cards-list-header">
+                        <div class="col-topic">Topic</div>
+                        <div class="col-question">Question</div>
+                        <div class="col-answer">Answer</div>
+                        <div class="col-actions">Actions</div>
+                    </div>
+                    
+                    <div id="cards-list-container" class="cards-list-container">
+                        <!-- Dynamic cards inserted here -->
+                    </div>
+
+                    <!-- Manage View Empty State -->
+                    <div id="manage-empty-state" class="empty-state hidden">
+                        <div class="empty-icon-wrap">
+                            <svg class="empty-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                                <circle cx="11" cy="11" r="8"></circle>
+                                <path d="m21 21-4.3-4.3"></path>
+                            </svg>
+                        </div>
+                        <h3>No matching cards found</h3>
+                        <p>Try refining your search terms or create a brand new flashcard to add it to your deck.</p>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Modal Dialog for Add / Edit Flashcard -->
+    <div id="card-modal" class="modal-overlay hidden" aria-hidden="true" role="dialog" aria-labelledby="modal-title">
+        <div class="modal-container">
+            <div class="modal-header">
+                <h3 id="modal-title">Add Flashcard</h3>
+                <button id="btn-modal-close" class="btn-close-modal" aria-label="Close modal">
+                    <svg class="close-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M18 6 6 18"></path>
+                        <path d="m6 6 12 12"></path>
+                    </svg>
+                </button>
+            </div>
+            
+            <form id="card-form" class="modal-form">
+                <!-- Form Mode Hidden Input -->
+                <input type="hidden" id="modal-card-id" value="">
+                
+                <div class="form-group">
+                    <label for="form-topic" class="form-label">Topic / Category</label>
+                    <input type="text" id="form-topic" class="form-input" placeholder="e.g., JavaScript, Python, History..." required list="topics-datalist">
+                    <datalist id="topics-datalist"></datalist>
+                    <span class="form-help">Categorize this card so you can select it to study later.</span>
+                </div>
+                
+                <div class="form-group">
+                    <label for="form-question" class="form-label">Question Text</label>
+                    <textarea id="form-question" class="form-textarea" placeholder="Enter the question here..." required rows="4"></textarea>
+                    <span class="form-help">Keep it clear and focused on a single question.</span>
+                </div>
+                
+                <div class="form-group">
+                    <label for="form-answer" class="form-label">Answer Text</label>
+                    <textarea id="form-answer" class="form-textarea" placeholder="Enter the corresponding answer here..." required rows="4"></textarea>
+                    <span class="form-help">Explain the solution concisely. You can write details or list items.</span>
+                </div>
+
+                <div class="modal-footer">
+                    <button type="button" id="btn-modal-cancel" class="btn btn-secondary">Cancel</button>
+                    <button type="submit" id="btn-modal-submit" class="btn btn-primary">
+                        <span>Save Flashcard</span>
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- JavaScript File -->
+    <script src="app.js"></script>
+</body>
+</html>
